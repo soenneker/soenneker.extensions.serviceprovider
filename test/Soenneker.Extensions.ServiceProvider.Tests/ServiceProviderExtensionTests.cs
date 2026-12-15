@@ -28,7 +28,7 @@ public class ServiceProviderExtensionTests
     {
         // Arrange
         var serviceProviderMock = new Mock<IServiceProvider>();
-        serviceProviderMock.Setup(sp => sp.GetService(typeof(IService))).Returns(null);
+        serviceProviderMock.Setup(sp => sp.GetService(typeof(IService))).Returns((object?)null);
 
         // Act
         Action act = () => serviceProviderMock.Object.Get<IService>();
